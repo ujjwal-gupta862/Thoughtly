@@ -4,6 +4,8 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from schemas import PostCreate, PostResponse
+
 
 app = FastAPI()
 
@@ -54,6 +56,19 @@ def post_page(request : Request, post_id : int):
     )    
     
     
+@app.post('/api/post', response_model=PostResponse, status_code=201)
+def create_post(post : PostCreate):
+    new_id = max(p["id"] for p in posts) + 1 if posts else 1
+    new_post = {
+        "id": new_id,
+        "author": post.author,
+        "title": post.title,
+        "content": post.content,
+        "date_posted": "Dec 23, 2026",
+    }
+    posts.append(new_post)
+    return new_post
+
     
 @app.exception_handler(StarletteHTTPException)
 def general_http_exception_handler(request: Request, exception: StarletteHTTPException):
