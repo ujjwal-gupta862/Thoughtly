@@ -18,7 +18,7 @@ class UserPublic(BaseModel):
     id: int
     username: str
     image_file: str | None
-    image_path: str
+    image_path: str 
 
 class UserPrivate(UserBase):
     email : EmailStr
@@ -35,7 +35,7 @@ class PostBase(BaseModel):
 
 
 class PostCreate(PostBase):
-    user_id: int  # TEMPORARY
+    pass
 
 
 class PostUpdate(BaseModel):
@@ -48,4 +48,4 @@ class PostResponse(PostBase):
     id: int
     user_id: int
     date_posted: datetime
-    author: UserResponse
+    author: UserPublic
