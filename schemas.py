@@ -9,7 +9,7 @@ class UserBase(BaseModel):
 
 
 class UserCreate(UserBase):
-    password:str = Field(min_length=8)
+    password: str = Field(min_length=8)
 
 
 class UserPublic(BaseModel):
@@ -18,15 +18,21 @@ class UserPublic(BaseModel):
     id: int
     username: str
     image_file: str | None
-    image_path: str 
+    image_path: str
 
-class UserPrivate(UserBase):
-    email : EmailStr
+
+class UserPrivate(UserPublic):
+    email: EmailStr
+
 
 class UserUpdate(BaseModel):
     username: str | None = Field(default=None, min_length=1, max_length=50)
     email: EmailStr | None = Field(default=None, max_length=120)
-    image_file: str | None = Field(default=None, min_length=1, max_length=200)
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
 
 
 class PostBase(BaseModel):
@@ -39,8 +45,9 @@ class PostCreate(PostBase):
 
 
 class PostUpdate(BaseModel):
-    title : str | None = Field(default=None, min_length=1)
-    content : str | None = Field(default=None, min_length=20)
+    title: str | None = Field(default=None, min_length=1, max_length=100)
+    content: str | None = Field(default=None, min_length=1)
+
 
 class PostResponse(PostBase):
     model_config = ConfigDict(from_attributes=True)

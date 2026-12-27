@@ -10,4 +10,6 @@ class Settings(BaseSettings):
     algorithm = "HS256"
     access_token_expire_minutes = int = 30
     
+    max_upload_size_bytes = 5*1024*1024
+    
 settings = Settings()    
